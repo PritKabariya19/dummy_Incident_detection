@@ -1,0 +1,51 @@
+KenxAI SRE Copilot Project Architecture
+=========================================
+
+1. PROJECT OVERVIEW
+-------------------
+KenxAI is an AI-powered SRE (Site Reliability Engineering) Copilot designed to ingest, normalize, and analyze incident alerts from various sources (Auvik, Meraki, N-central). It uses a RAG (Retrieval-Augmented Generation) pipeline to provide intelligent insights and troubleshooting assistance based on historical incident data.
+
+2. SYSTEM ARCHITECTURE
+----------------------
+
+A. Frontend (UI Layer)
+- Technology: Next.js 14 (React, TypeScript, Tailwind CSS).
+- Key Components:
+    - Chat Interface: Interactive dashboard for communicating with the AI Copilot.
+    - Analytics Dashboard: Visualization of alert metrics using Recharts.
+    - Services: `chat-service.ts` for API communication.
+
+B. Backend (Logic Layer)
+- Technology: FastAPI (Python 3.10+).
+- Key Endpoints:
+    - `/webhook/*`: Ingestion points for third-party alert sources.
+    - `/api/v1/chat`: Main entry point for RAG-based AI interactions.
+    - `/health`: System health monitoring.
+
+C. Data Strategy (Medallion Architecture)
+- Bronze Layer (PostgreSQL): Raw alert payloads stored exactly as received.
+- Silver Layer (PostgreSQL): Normalized, deduplicated, and enriched alert data.
+- Gold Layer / Warehouse (DuckDB): Aggregated star-schema data for high-performance analytics.
+- Vector Layer (Pinecone): Embeddings of past incidents for semantic search.
+
+D. AI & ML Pipeline
+- Orchestration: LangChain.
+- Embeddings: Sentence-Transformers (running on HuggingFace).
+- LLM: Integrated with HuggingFace Hub for incident analysis and response generation.
+- Retrieval: RAG pipeline retrieves relevant incidents from Pinecone to ground LLM responses.
+
+3. DIRECTORY STRUCTURE
+----------------------
+- /backend: FastAPI application, data models, and normalization services.
+- /frontend: Next.js frontend source code and UI components.
+- /sim: Simulator scripts for seeding the database with mock alert data.
+- /pipelines: Logic for data movement (Bronze -> Silver -> Warehouse).
+- /data: Local storage for DuckDB and CSV datasets.
+- /infra: Infrastructure configuration (Docker Compose).
+
+4. KEY WORKFLOWS
+----------------
+1. Ingestion: Simulator seeds or webhooks receive raw JSON alerts into PostgreSQL (Bronze).
+2. Normalization: `bronze_to_silver.py` transforms raw data into a canonical format (Silver).
+3. Analytics: `silver_to_warehouse.py` syncs data to DuckDB for the frontend dashboard.
+4. RAG Chat: User asks a question -> Backend embeds query -> Vector search in Pinecone -> LLM generates response using retrieved context.
