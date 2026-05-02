@@ -312,11 +312,6 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 ---
 
-## 👥 Support
-
-- 📧 Email: support@example.com
-- 🐛 Issues: [GitHub Issues](https://github.com/yourusername/repo/issues)
-- 💬 Discussions: [GitHub Discussions](https://github.com/yourusername/repo/discussions)
 
 ---
 
@@ -327,6 +322,6 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 
 ---
 
-**Last Updated:** May 2, 2026  
+
 **Version:** 1.0.0  
 ⭐ If you find this helpful, please consider starring the repository!
